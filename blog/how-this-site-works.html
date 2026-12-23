@@ -11,13 +11,13 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:title" content="How This Site Works: A Tour Under the Hood">
     <meta property="og:description" content="No backend server, yet a real database. How a static site talks straight to Postgres - safely - plus the admin console and the tricks worth knowing.">
-    <meta property="og:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta property="og:image" content="https://pranavkaja.com/images/og-home.jpg">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pranavkaja.com/blog/how-this-site-works">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How This Site Works: A Tour Under the Hood">
     <meta name="twitter:description" content="A static front end talking straight to Postgres - safely. The architecture, the database, the admin console, and the tricks.">
-    <meta name="twitter:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta name="twitter:image" content="https://pranavkaja.com/images/og-home.jpg">
     <link rel="canonical" href="https://pranavkaja.com/blog/how-this-site-works">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -38,7 +38,7 @@
           "publisher": { "@type": "Person", "name": "Pranav Kaja" },
           "datePublished": "2026-06-20", "dateModified": "2026-06-20",
           "url": "https://pranavkaja.com/blog/how-this-site-works",
-          "image": "https://pranavkaja.com/images/og-card.png?v=2",
+          "image": "https://pranavkaja.com/images/og-home.jpg",
           "keywords": "web architecture, static site, Supabase, Postgres, Row Level Security, RLS, PostgREST, serverless, Vercel, portfolio engineering, Pranav Kaja",
           "mainEntityOfPage": "https://pranavkaja.com/blog/how-this-site-works", "inLanguage": "en" },
         { "@type": "BreadcrumbList", "itemListElement": [
@@ -247,13 +247,13 @@
     </style>
 </head>
 
-<body>
+<body class="inside">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="ht-progress" id="ht-progress" aria-hidden="true"></div>
 
     <nav class="top-nav">
-        <a href="/" class="nav-logo interactive-element no-underline text-inherit">SUBJECT // PRANAV KAJA</a>
-        <div class="nav-links"><a href="/blog"><span class="nav-num">&larr; </span>ALL POSTS</a></div>
+        <a href="/" class="nav-logo interactive-element no-underline text-inherit">Pranav Kaja</a>
+        <div class="nav-links"><a href="/blog"><span class="nav-num">&larr; </span>Writing</a></div>
     </nav>
 
     <!-- dot rail: jump between sections, current one lights up -->
@@ -280,7 +280,7 @@
                 and the tricks worth stealing.</p>
         </header>
 
-        <article class="section post-body" id="howto">
+        <article class="section post-body" id="howto"><p>This article documents the earlier homepage. The current portfolio links directly to project pages.</p>
 
             <nav class="ht-toc" aria-label="Table of contents">
                 <div class="ht-toc-h">// Contents - jump anywhere</div>
@@ -697,8 +697,8 @@ select intel_dashboard();
                         <text class="code" x="38" y="62">MSN-04</text>
                         <text class="ttl" x="38" y="88">Fraud Triage</text>
                         <text class="mono" x="38" y="108">XGBoost / Gemini</text>
-                        <text class="body" x="38" y="134">0.978 AUC; caught fraud the</text>
-                        <text class="body" x="38" y="148">base model missed.</text>
+                        <text class="body" x="38" y="134">0.978 AUC and 84% recall</text>
+                        <text class="body" x="38" y="148">on card fraud.</text>
                         <text class="mono" x="38" y="172" fill="#9ca3af">in the grid →</text>
 
                         <!-- TIER 2: hover sheet -->
@@ -707,8 +707,8 @@ select intel_dashboard();
                         <rect class="scr" x="348" y="34" width="240" height="150"/>
                         <text class="code" x="366" y="60">MSN-04</text>
                         <text class="ttl" x="366" y="84">Fraud Triage</text>
-                        <text class="body" x="366" y="104">A two-stage pipeline that</text>
-                        <text class="body" x="366" y="118">catches what the model misses.</text>
+                        <text class="body" x="366" y="104">A model ranks payments.</text>
+                        <text class="body" x="366" y="118">Gemini reviews the flags.</text>
                         <rect class="chip" x="366" y="132" width="64" height="16"/><text class="mono" x="374" y="143">0.978 AUC</text>
                         <rect class="chip" x="436" y="132" width="66" height="16"/><text class="mono" x="444" y="143">84% RECALL</text>
                         <text class="mono" x="366" y="172" fill="#9ca3af">a floating preview · no network</text>
@@ -717,11 +717,11 @@ select intel_dashboard();
                         <text class="tnum" x="672" y="22">TIER 3 - ON CLICK</text>
                         <rect class="frame" x="680" y="44" width="240" height="270" rx="8"/>
                         <rect class="scr" x="672" y="34" width="240" height="280"/>
-                        <text class="mono" x="690" y="54">← ALL MISSIONS</text>
+                        <text class="mono" x="690" y="54">← Projects</text>
                         <text class="code" x="690" y="76">MSN-04</text>
                         <text class="ttl" x="690" y="98" font-size="11">Fraud Triage</text>
-                        <text class="body" x="690" y="116" font-size="8.5">A pipeline that catches what the</text>
-                        <text class="body" x="690" y="128" font-size="8.5">model misses.</text>
+                        <text class="body" x="690" y="116" font-size="8.5">XGBoost ranks payments.</text>
+                        <text class="body" x="690" y="128" font-size="8.5">Gemini reviews the flags.</text>
                         <rect x="690" y="140" width="204" height="34" rx="4" fill="none" stroke="#e4e4e7"/>
                         <text class="lbl" x="700" y="155">ROLE</text><text class="val" x="700" y="168">Solo build, end to end</text>
                         <rect x="690" y="180" width="204" height="34" rx="4" fill="none" stroke="#e4e4e7"/>
@@ -899,16 +899,13 @@ select intel_dashboard();
         <section class="section">
             <div class="interests-simple-box">
                 <h3 class="beyond-title">MORE NOTES</h3>
-                <p class="beyond-subtitle">More on how things actually got built.</p>
-                <a href="/blog" class="btn btn-secondary interactive-element no-underline">ALL POSTS</a>
+                <p class="beyond-subtitle">Explore the rest of my work in analytics, software and operations.</p>
+                <a href="/blog" class="btn btn-secondary interactive-element no-underline">Writing</a>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
-    <div class="custom-cursor" id="custom-cursor"></div>
-    <div class="crosshair-h"></div>
-    <div class="crosshair-v"></div>
+    <footer class="main-footer"><div class="footer-links"><a href="/">Home</a><a href="/projects">Projects</a><a href="/Resume_PranavKaja.pdf">Resume</a><a href="/contact">Contact</a></div>&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/config.js" defer></script>

@@ -10,14 +10,14 @@
     <meta name="author" content="Pranav Kaja">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:title" content="Two-Stage Fraud Detection: XGBoost for Speed, an LLM for Reasoning">
-    <meta property="og:description" content="A reasoning layer on top of a classical model, and the case where the LLM caught a fraud the model scored 0.000000.">
-    <meta property="og:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta property="og:description" content="How XGBoost and Gemini handle card transactions, including a legitimate payment flagged for review.">
+    <meta property="og:image" content="https://pranavkaja.com/images/og-fraud-triage.jpg">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pranavkaja.com/blog/two-stage-fraud-detection">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Two-Stage Fraud Detection: XGBoost + an LLM">
-    <meta name="twitter:description" content="A reasoning layer on top of a classical model, and the case where the LLM caught a fraud the model scored 0.000000.">
-    <meta name="twitter:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta name="twitter:description" content="How XGBoost and Gemini handle card transactions, including a legitimate payment flagged for review.">
+    <meta name="twitter:image" content="https://pranavkaja.com/images/og-fraud-triage.jpg">
     <link rel="canonical" href="https://pranavkaja.com/blog/two-stage-fraud-detection">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -38,7 +38,7 @@
           "publisher": { "@type": "Person", "name": "Pranav Kaja" },
           "datePublished": "2026-06-15", "dateModified": "2026-06-15",
           "url": "https://pranavkaja.com/blog/two-stage-fraud-detection",
-          "image": "https://pranavkaja.com/images/og-card.png?v=2",
+          "image": "https://pranavkaja.com/images/og-fraud-triage.jpg",
           "keywords": "fraud detection, XGBoost, LLM, Google Gemini, imbalanced data, machine learning, system design, Pranav Kaja",
           "mainEntityOfPage": "https://pranavkaja.com/blog/two-stage-fraud-detection", "inLanguage": "en" },
         { "@type": "BreadcrumbList", "itemListElement": [
@@ -155,13 +155,13 @@
     </style>
 </head>
 
-<body>
+<body class="inside">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="ht-progress" id="ht-progress" aria-hidden="true"></div>
 
     <nav class="top-nav">
-        <a href="/" class="nav-logo interactive-element no-underline text-inherit">SUBJECT // PRANAV KAJA</a>
-        <div class="nav-links"><a href="/blog"><span class="nav-num">&larr; </span>ALL POSTS</a></div>
+        <a href="/" class="nav-logo interactive-element no-underline text-inherit">Pranav Kaja</a>
+        <div class="nav-links"><a href="/blog"><span class="nav-num">&larr; </span>Writing</a></div>
     </nav>
 
     <!-- dot rail: jump between sections, current one lights up -->
@@ -180,8 +180,7 @@
             <div class="post-meta mb-20">Jun 2026 &middot; Machine Learning &middot; LLMs &middot; ~6 min read</div>
             <h1 class="hero-title" style="font-size: 2.6rem; line-height: 1.1;">Two-Stage Fraud Detection: XGBoost for
                 Speed, an LLM for Reasoning</h1>
-            <p class="hero-subtitle">A classical model is great at the bulk of cases. A reasoning layer on top catches
-                what it misses, and tells the analyst why.</p>
+            <p class="hero-subtitle">XGBoost ranks the transactions. Gemini reviews the flags. A separate test showed me why the distinction matters.</p>
         </header>
 
         <article class="section post-body" id="howto">
@@ -198,7 +197,7 @@
                     <li><a href="#pipeline"><span class="num">02</span> The pipeline at a glance</a></li>
                     <li><a href="#stage1"><span class="num">03</span> Stage 1: XGBoost scores everything</a></li>
                     <li><a href="#stage2"><span class="num">04</span> Stage 2: the LLM reasons about the few</a></li>
-                    <li><a href="#catch"><span class="num">05</span> The case that justified it</a></li>
+                    <li><a href="#catch"><span class="num">05</span> A false alarm</a></li>
                     <li><a href="#arc"><span class="num">06</span> The engineering arc</a></li>
                     <li><a href="#why"><span class="num">07</span> Why the shape matters</a></li>
                 </ol>
@@ -298,7 +297,7 @@
             <section class="ht-sec" id="stage2">
                 <h2><span class="num">04</span> Stage 2: the LLM reasons about the few</h2>
                 <p>Each flagged transaction goes to a Google Gemini triage agent that reads the raw feature values and
-                    writes a structured case file in a fixed JSON shape. It gives the verdict, the confidence, the
+                    writes a structured case study in a fixed JSON shape. It gives the verdict, the confidence, the
                     primary signals, the reasoning, and a recommended action:</p>
                 <pre class="ht-code">{
   <span class="k">"verdict"</span>: "block",
@@ -308,22 +307,12 @@
                 elevated model score, consistent with card-testing fraud.",
   <span class="k">"recommended_action"</span>: "Block and trigger SMS verification."
 }</pre>
-                <p>The analyst reviews a <em>decision</em> instead of a bare number. What used to take ~5 minutes of
-                    investigation per case becomes ~30 seconds of verification. And because the LLM only sees the small
-                    slice the model already flagged, you only pay its cost where it earns its keep.</p>
+                <p>This example shows the response format. A reviewer still needs to check the recommendation.</p>
             </section>
-
-            <!-- ============ 05 THE CASE ============ -->
             <section class="ht-sec" id="catch">
-                <h2><span class="num">05</span> The case that justified the whole thing</h2>
-                <div class="ht-note warn">
-                    <b>Score: 0.000000.</b> During testing, one transaction scored a perfect zero. The model was certain
-                    it was legitimate. It was actually fraud, and the model would have let it straight through.
-                </div>
-                <p>The LLM, reading the raw features rather than the model's confidence, noticed several anomalous
-                    signals and flagged it anyway. That is the entire argument for two layers: the model is excellent on
-                    the bulk of cases but has occasional blind spots, and a second opinion that reasons differently
-                    sometimes catches what it missed.</p>
+                <h2><span class="num">05</span> A false alarm</h2>
+                <p>I bypassed the queue for a sanity check and selected a transaction from the 50 lowest scores. XGBoost printed <code>0.000000</code>. Gemini recommended review. The dataset labeled the payment legitimate.</p>
+                <p>Sending low risk transactions to Gemini can create extra work. In the regular pipeline only high risk flags reach Gemini, so a missed transaction below the threshold stays missed.</p>
             </section>
 
             <!-- ============ 06 ENGINEERING ARC ============ -->
@@ -363,11 +352,8 @@
             <!-- ============ 07 WHY ============ -->
             <section class="ht-sec" id="why">
                 <h2><span class="num">07</span> Why the shape matters</h2>
-                <p>The interesting part is not the AUC. It is the shape. This is how major payments teams are starting
-                    to deploy LLMs internally: as a reasoning layer <em>on top of</em> traditional ML, not as a
-                    replacement. The model gives you speed. The LLM gives you explainability and an audit trail. You do
-                    not have to pick.</p>
-                <p style="margin-top: 22px;"><a href="/projects/fraud-triage" style="font-weight: 600;">&rarr; See the full project case file</a></p>
+                <p>The 0.978 AUC belongs to XGBoost. To evaluate the extra review step, I would compare decisions with and without Gemini on the same labeled transactions, counting false alarms as well as confirmed fraud.</p>
+                <p style="margin-top: 22px;"><a href="/projects/fraud-triage" style="font-weight: 600;">&rarr; See the full project case study</a></p>
                 <p style="margin-top:4px"><a class="ht-backtop" href="#main">&uarr; back to top</a></p>
             </section>
 
@@ -376,16 +362,14 @@
         <section class="section">
             <div class="interests-simple-box">
                 <h3 class="beyond-title">MORE NOTES</h3>
-                <p class="beyond-subtitle">More on how things actually got built.</p>
-                <a href="/blog" class="btn btn-secondary interactive-element no-underline">ALL POSTS</a>
+                <p class="beyond-subtitle">Explore the rest of my work in analytics, software and operations.</p>
+                <a href="/blog" class="btn btn-secondary interactive-element no-underline">Writing</a>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
-    <div class="custom-cursor" id="custom-cursor"></div>
-    <div class="crosshair-h"></div>
-    <div class="crosshair-v"></div>
+    <footer class="main-footer"><div class="footer-links"><a href="/">Home</a><a href="/projects">Projects</a><a href="/Resume_PranavKaja.pdf">Resume</a><a href="/contact">Contact</a></div>&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/config.js" defer></script>
     <script src="/analytics.js" defer></script>

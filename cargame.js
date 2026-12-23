@@ -229,6 +229,7 @@ window.addEventListener('contextmenu', (e) => {
 });
 
 window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.body.classList.contains('ttt-active')) return;
     const key = e.key.toLowerCase();
     if (e.key === 'Escape') {
         if (gameActive) { endGame(); return; }

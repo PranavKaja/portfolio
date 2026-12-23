@@ -75,25 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Smooth scrolling for anchor links. A bare "#" (the logo) means
-    // top of page - it is not a valid querySelector argument
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const href = this.getAttribute('href');
-            if (href === '#') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-            const target = document.querySelector(href);
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
     // Toggle Locked Certifications
     const toggleLockedBtn = document.getElementById('toggle-locked-btn');
     const lockedCerts = document.querySelectorAll('.locked-cert');
@@ -248,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         left: {
             head: 'PERSONNEL FILE // DECLASSIFIED',
             title: 'Origin Story',
-            body: 'My background is in computer science, and my instinct has always been to build systems that make life work better. I moved into business analytics and finished my MS at UMass Amherst to bridge the gap between writing code and driving strategy: I want to be the person who can build the thing and explain why it matters. I care less about the model that looks perfect on a slide, and more about the one that survives contact with real data. That bias comes from doing the work, because the messy middle of a real project teaches you more than a clean demo ever will.',
+            body: 'I studied computer science at GITAM and business analytics at UMass Amherst.',
             lines: [
                 ['LIVE STATUS', 'TUNING THE SITE', 'dot'],
                 ['CURRENT GRIND', 'AI/ML'],
@@ -543,40 +524,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // returning via the back button: flash the bar as a swipe hint
     window.addEventListener('pageshow', (e) => { if (e.persisted) show(); });
-});
-
-// ============================================================
-// BACKGROUND PRELOADER
-// Sequentially loads large images for the Interests page while 
-// the user is idle on the main page, preventing lag upon navigation.
-// ============================================================
-window.addEventListener('load', () => {
-    const imagesToPreload = [
-        "images/car.webp",
-        "images/cooking.webp",
-        "images/adventure.webp",
-        "images/photography.webp",
-        "images/gaming.webp",
-        "images/music.webp",
-        "images/technology.webp",
-        "images/plants.webp"
-    ];
-
-    let index = 0;
-    function loadNext() {
-        if (index >= imagesToPreload.length) return;
-        const img = new Image();
-        img.onload = loadNext;
-        img.onerror = loadNext;
-        
-        // 300ms delay between each image to avoid network spikes
-        setTimeout(() => {
-            img.src = imagesToPreload[index++];
-        }, 300);
-    }
-    
-    // Wait 2.5 seconds after main page load before starting
-    setTimeout(loadNext, 2500);
 });
 
 // ============================================================

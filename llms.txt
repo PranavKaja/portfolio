@@ -1,33 +1,35 @@
 # Pranav Kaja
 
-> Pranav Kaja is a Data & Analytics Engineer. He builds pipelines, models, and
-> dashboards that survive contact with real data. He holds an MS in Business
+> Pranav Kaja works in data, analytics and operations. He holds an MS in Business
 > Analytics from the University of Massachusetts Amherst (GPA 4.00) and a BTech
 > in Computer Science, is based in Massachusetts, and is open to full-time roles
 > anywhere in the US.
 
 ## About
-Pranav builds for the whole data lifecycle, clean inputs, edge cases, monitoring,
-and an audit trail, favoring models that ship and get monitored over ones that
-only look good on a slide.
+Pranav automated daily planning at UMass Dining and built software for production planning, public comment review and job outreach.
 
 ## Pages
 - [Home](https://pranavkaja.com/): Overview, experience, projects, and skills
-- [Why Pranav](https://pranavkaja.com/why-pranav): The short case for working with Pranav
+- [About](https://pranavkaja.com/#about): Education and skills
 - [Contact](https://pranavkaja.com/contact): Email, LinkedIn, and a contact form
 - [Interests](https://pranavkaja.com/interests): Interests beyond work
 
 ## Projects
+- [CPK Production Planner](https://pranavkaja.com/projects/cpk-production) replaces a spreadsheet with 39 tabs for 36 locations.
+- [Invitovate](https://pranavkaja.com/projects/invitovate) tracks outreach, drafts and replies.
+- [Fraud triage](https://pranavkaja.com/projects/fraud-triage) reached 0.978 AUC and 84% recall with XGBoost.
 - [ReplyInPublic](https://pranavkaja.com/projects/replyinpublic): a public comment
   inbox for brands, formerly called Overheard. 6,900+ public comments collected on
   17 kitchen brands, mostly from YouTube, with a code rule and Gemini sorting
   complaints, questions and buyers from noise. The inbox shows five of the brands. It does not post replies. Live site: https://replyinpublic.us
-- [All case files](https://pranavkaja.com/projects)
+- [All projects](https://pranavkaja.com/projects)
 
 ## Experience
 - Student Supervisor, UMass Amherst Dining (Sep 2024 - May 2026): automated a
   37-location ETL pipeline, cutting manual reporting from 2 hrs/day to 12 min/day;
   led a team of student employees; built data-driven inventory forecasting.
+- Business Analyst, Om Sri Projects LLP (May 2022 to Aug 2024). Managed procurement and payment approvals across three construction sites.
+- Operations and Finance Lead, Esports SIG at GITAM (Sep 2022 to May 2023). Tracked finances across seven programs.
 - Data Science Intern, Acmegrade (May 2022 - Jul 2022): trained Random Forest
   and Gradient Boosting on a 100,000-record dataset, lifting
   conversion-prediction accuracy 15% over baseline.

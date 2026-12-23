@@ -2463,7 +2463,8 @@ function bindSettingsEvents() {
 /* ---- boot ----
    Paint from cache first so the sheets are usable immediately, then ask
    the server whether a newer shared menu exists. */
-render();
+if (new URLSearchParams(location.search).get('sample') === '1') generate(SAMPLE, true);
+else render();
 cloudLoad();
 })();
 </script>

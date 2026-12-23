@@ -7,7 +7,7 @@
 window.PRANAV = {
   identity: {
     name: "Pranav Kaja",
-    title: "Data & Analytics Engineer",
+    title: "Data, Analytics & Operations",
     tagline: "Translating complex data into clear action since 2020.",
     location: "Boston, MA",
     email: "balajipranavreddyk@gmail.com",
@@ -19,16 +19,16 @@ window.PRANAV = {
 
   about: {
     vitals: [
-      ["Designation", "Data & Analytics Engineer"],
+      ["Designation", "Data, Analytics & Operations"],
       ["Education", "MS Business Analytics · GPA 4.00"],
       ["Origin", "BTech, Computer Science"],
       ["Base", "Boston, MA"],
       ["Status", "Open to Full-Time Roles"],
     ],
     story:
-      "I started in computer science and moved into business analytics, and finished my MS at UMass Amherst to bridge writing code and driving strategy. I care less about the model that looks perfect on a slide, and more about the one that survives contact with real data.",
+      "I studied computer science at GITAM and business analytics at UMass Amherst.",
     approach:
-      "Pragmatism over perfection, but pragmatism doesn't mean cutting corners. A model that ships and gets monitored beats a perfect one stuck in a notebook. I build for the whole lifecycle and leave an audit trail the next person can actually read.",
+      "I automated kitchen planning with VBA and Power Query, then rebuilt the workflow in a browser.",
   },
 
   experience: [
@@ -93,11 +93,11 @@ window.PRANAV = {
     {
       code: "MSN-04", title: "Fraud Triage", stack: "XGBoost / Google Gemini / Python",
       status: "deployed",
-      hook: "A two-stage pipeline that catches what the model misses.",
-      brief: "Built on 284,807 real card transactions. XGBoost scores every transaction at scale; a reasoning layer reviews only the high-risk flags and writes a structured, analyst-ready verdict. Weighted loss took AUC from 0.60 to 0.978, and in testing the second layer caught a fraud the model had scored a perfect 0.000000.",
+      hook: "Scoring card transactions and reviewing high risk flags.",
+      brief: "XGBoost reached 0.978 AUC. Gemini reviews flagged cases and returns a recommendation.",
       role: "Solo build, end to end",
       method: "Weighted-loss XGBoost plus a triage layer with strict JSON output",
-      outcome: "Industry-grade AUC with a reasoning trail analysts can audit",
+      outcome: "0.978 AUC and 84% recall",
       chips: ["0.978 AUC", "84% Recall", "84% Precision", "284K Records", "~2s Latency"],
       skills: ["XGBoost", "Google Gemini", "Python"],
       github: "https://github.com/PranavKaja/fraud-triage",

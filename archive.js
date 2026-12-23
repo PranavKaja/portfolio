@@ -65,7 +65,12 @@
       : '';
     // archive_desc is the roomier copy this page has space for. summary is
     // written short for the tighter homepage reel cards.
-    const desc = p.archive_desc || p.summary || '';
+    // Shared data still contains a disputed test result.
+    const desc = p.case_study_slug === 'fraud-triage'
+      ? 'XGBoost reached 0.978 AUC and 84% recall on card fraud.'
+      : p.case_study_slug === 'invitovate'
+        ? 'Review outreach drafts, track replies and compare messages.'
+        : p.archive_desc || p.summary || '';
     const body = `
                     ${statusHtml}
                     <div class="proj-id">${esc(p.code)}</div><h3>${esc(p.title)}</h3>

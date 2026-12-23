@@ -20,13 +20,13 @@
   function mailtoFallback(name, email, phone, body) {
     // reuse the runtime-assembled address so we don't hardcode it for scrapers
     const addr = ($('email-desc') && $('email-desc').textContent.trim()) || '';
-    if (!addr) { setMsg('Channel offline, email me directly.', 'err'); return; }
-    const subject = 'Transmission from ' + (name || 'a visitor');
+    if (!addr) { setMsg('Form unavailable, email me directly.', 'err'); return; }
+    const subject = 'Message from ' + (name || 'a visitor');
     const lines = [body, '', '- ' + (name || ''), email || '', phone || ''].join('\n');
     window.location.href = 'mailto:' + addr +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines);
-    setMsg('// Opening your email client…', 'ok');
+    setMsg('Opening your email client…', 'ok');
   }
 
   // --- Client-side email sanity checks -----------------------------------
@@ -121,14 +121,14 @@
       $('tx-email').focus();
     });
     msg.appendChild(link);
-    msg.appendChild(document.createTextNode('?  (or press Transmit again to keep what you typed)'));
+    msg.appendChild(document.createTextNode('?  (or press Send message again to keep what you typed)'));
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // honeypot: a bot filled the hidden field, pretend success, do nothing
-    if ($('tx-website').value) { setMsg('// Transmission received.', 'ok'); form.classList.add('sent'); return; }
+    if ($('tx-website').value) { setMsg('Message sent.', 'ok'); form.classList.add('sent'); return; }
 
     const name = $('tx-name').value.trim();
     const email = $('tx-email').value.trim();
@@ -155,7 +155,7 @@
     }
 
     submit.disabled = true;
-    setMsg('// Transmitting…');
+    setMsg('Sending…');
 
     const db = window.getSupabase && window.getSupabase();
     if (!db) { submit.disabled = false; mailtoFallback(name, email, phone, body); return; }
@@ -171,7 +171,7 @@
 
     form.reset();
     form.classList.add('sent');
-    setMsg('// Transmission received. I’ll be in touch.', 'ok');
+    setMsg('Thanks, your message was sent.', 'ok');
     if (window.intel) window.intel.track('contact_submit');
   });
 })();

@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const overlay = document.getElementById('ttt-overlay');
     const closeBtn = document.getElementById('ttt-close');
     const cells = document.querySelectorAll('.ttt-cell');
@@ -83,7 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openGame() {
         document.body.classList.add('ttt-active');
+        overlay.inert = false;
+        for (const el of document.querySelectorAll('.mast,main,.end')) el.inert = true;
         overlay.classList.add('active');
+        closeBtn.focus({preventScroll:true});
         gameActive = true;
         resetGame();
     }
@@ -102,6 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.body.classList.remove('ttt-active');
         overlay.classList.remove('active');
+        overlay.inert = true;
+        for (const el of document.querySelectorAll('.mast,main,.end')) el.inert = false;
+        document.getElementById('play').focus({preventScroll:true});
         gameActive = false;
     }
 
@@ -293,4 +299,4 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
         return p.some(arr => arr.every(idx => b[idx] === player));
     }
-});
+})();

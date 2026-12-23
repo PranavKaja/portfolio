@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,14 +11,14 @@
     <meta property="og:title" content="CPK Production Planner - Order-to-Prep Tool | Pranav Kaja">
     <meta property="og:description"
         content="An interactive tool by Pranav Kaja: paste a commissary kitchen's daily order report and instantly get the make list and per-station pick sheets across 36 locations. Runs entirely in your browser.">
-    <meta property="og:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta property="og:image" content="https://pranavkaja.com/images/og-cpk-production.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pranavkaja.com/projects/cpk-production">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CPK Production Planner - Order-to-Prep Tool">
     <meta name="twitter:description"
         content="An interactive tool by Pranav Kaja: paste a commissary kitchen's daily order report and instantly get the make list and per-station pick sheets across 36 locations. Runs entirely in your browser.">
-    <meta name="twitter:image" content="https://pranavkaja.com/images/og-card.png?v=2">
+    <meta name="twitter:image" content="https://pranavkaja.com/images/og-cpk-production.jpg">
     <link rel="canonical" href="https://pranavkaja.com/projects/cpk-production">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -102,41 +102,34 @@
     </style>
 </head>
 
-<body>
+<body class="inside">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="top-nav">
-        <a href="/" class="nav-logo interactive-element no-underline text-inherit">SUBJECT // PRANAV KAJA</a>
-        <div class="nav-links"><a href="/projects"><span class="nav-num">&larr; </span>ALL MISSIONS</a></div>
+        <a href="/" class="nav-logo interactive-element no-underline text-inherit">Pranav Kaja</a>
+        <div class="nav-links"><a href="/projects"><span class="nav-num">&larr; </span>Projects</a></div>
     </nav>
 
     <main class="container" id="main">
         <header class="hero">
-            <div class="hero-label mb-20"><span class="status-dot"></span>MSN-03 // LIVE TOOL</div>
-            <h1 class="hero-title" style="font-size: 2.7rem; line-height: 1.05;">CPK PRODUCTION PLANNER</h1>
-            <p class="hero-subtitle">Paste the central kitchen's daily Orders Recap and get back every production sheet
-                -
-                DC &amp; Retail make lists, bread, prep, fruit, packout and stickers - across 36 campus locations.
-                Replaces
-                a hand-built 39-tab spreadsheet. Runs entirely in your browser; nothing is sent anywhere.</p>
-        </header>
+            <div class="hero-label mb-20"><span class="status-dot"></span>Live tool</div>
+            <h1 class="hero-title" style="font-size: 2.7rem; line-height: 1.05;">CPK Production Planner</h1>
+            <p class="hero-subtitle">At UMass Dining I cut daily planning from about two hours to about 12 minutes with VBA and Power Query across 37 retail locations. I then rebuilt the workflow for the browser, replacing a spreadsheet with 39 tabs for 36 locations.</p>
+        <a class="btn btn-primary" href="/cpk?sample=1">Try sample orders ↗</a></header>
 
         <section class="section">
             <div class="cpk-embed-head">
-                <span class="cpk-embed-label">// The live tool, embedded below</span>
+                <span class="cpk-embed-label">Sample production sheets</span>
                 <a href="/cpk" class="cpk-embed-open interactive-element no-underline" target="_blank" rel="noopener">Open full-screen</a>
             </div>
             <div class="cpk-embed-frame">
-                <iframe src="/cpk" title="CPK Production Planner - live tool" loading="lazy"></iframe>
+                <iframe src="/cpk?sample=1" title="CPK Production Planner - live tool" loading="lazy"></iframe>
             </div>
-            <p class="cpk-embed-hint">Inside the tool, hit <strong>Load sample orders</strong> to watch a full day's
-                sheets generate, then switch tabs across DC, Retail, Fruit, Prep, Packout and Stickers. Everything runs
-                in your browser; nothing is sent anywhere. Kitchen staff use the same tool full-screen at
-                <a href="/cpk">/cpk</a>.</p>
+            <p class="cpk-embed-hint">Switch sheets to see how the same orders become prep lists, packing instructions and labels. Use Change orders to start again. Order processing stays in your browser.</p>
         </section>
 
         <section class="section">
             <div class="section-header">
-                <h2>HOW IT WORKS</h2>
+                <h2>How it works</h2>
                 <div class="line"></div>
             </div>
             <ul class="ops-points" style="max-width: 760px;">
@@ -162,17 +155,14 @@
 
         <section class="section">
             <div class="interests-simple-box">
-                <h3 class="beyond-title">MORE MISSIONS</h3>
-                <p class="beyond-subtitle">Other case files - ML, BI, and supply-chain strategy.</p>
-                <a href="/projects" class="btn btn-secondary interactive-element no-underline">VIEW ALL MISSIONS</a>
+                <h3 class="beyond-title">More projects</h3>
+                <p class="beyond-subtitle">Explore the rest of my work in analytics, software and operations.</p>
+                <a href="/projects" class="btn btn-secondary interactive-element no-underline">Browse all projects</a>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
-    <div class="custom-cursor" id="custom-cursor"></div>
-    <div class="crosshair-h"></div>
-    <div class="crosshair-v"></div>
+    <footer class="main-footer"><div class="footer-links"><a href="/">Home</a><a href="/projects">Projects</a><a href="/Resume_PranavKaja.pdf">Resume</a><a href="/contact">Contact</a></div>&copy; <span id="year"></span> Pranav Kaja. All rights reserved.</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/config.js" defer></script>
